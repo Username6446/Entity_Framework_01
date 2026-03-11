@@ -52,7 +52,37 @@ namespace Project4_Music
                     Console.WriteLine($"Категорії: {(string.IsNullOrEmpty(categories) ? "немає" : categories)}");
                     Console.WriteLine(new string('-', 30));
                 }
+
+                Console.WriteLine("\n" + new string('=', 50) + "\n");
+
+                //2.Відображення ТОП - 3 треків та альбомів по рейтингу
+                //3.Пошук трека по частині імені або уривку із текста
+
+                var ex2_1 = db.Tracks.OrderByDescending(a => a.Rating).Take(3).ToList();
+                var ex2_2 = db.Albums.OrderByDescending(a => a.Rating).Take(3).ToList();
+                string part = "Together";
+                var ex3 = db.Tracks.Where(a => a.Name.Contains(part) || a.Text.Contains(part)).ToList();
+
+                foreach (var t in ex2_1)
+                {
+                    Console.WriteLine($"{t.Name} with rate : {t.Rating}");
+                }
+                Console.WriteLine();
+                foreach (var a in ex2_2)
+                {
+                    Console.WriteLine($"{a.Name} with rate : {a.Rating}");
+                }
+                Console.WriteLine();
+                foreach (var t in ex3)
+                {
+                    Console.WriteLine($"{t.Name} contains: {part} in name or text");
+                }
+                ;
+                
+
+
             }
+
         }
     }
 }

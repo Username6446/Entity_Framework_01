@@ -18,8 +18,8 @@ namespace Project4_Music
         public DbSet<Track> Tracks { get; set; }
         public MusicDb()
         {
-            this.Database.EnsureDeleted();
-            this.Database.EnsureCreated();
+            //this.Database.EnsureDeleted();
+            //this.Database.EnsureCreated();
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -66,10 +66,10 @@ namespace Project4_Music
             });
 
             modelBuilder.Entity<Track>().HasData(new Track[]
-            {
-                new Track { Id = 1, Name = "Numb", Duration = new TimeSpan(0, 3, 07), AlbumId = 1 },
-                new Track { Id = 2, Name = "Faint", Duration = new TimeSpan(0, 2, 42), AlbumId = 1 },
-                new Track { Id = 3, Name = "Come Together", Duration = new TimeSpan(0, 4, 19), AlbumId = 2 }
+{
+                new Track { Id = 1, Name = "Numb", Duration = new TimeSpan(0, 3, 07), AlbumId = 1, Rating = 5, CountOfListining = 150, Text = "I'm tired of being what you want me to be..." },
+                new Track { Id = 2, Name = "Faint", Duration = new TimeSpan(0, 2, 42), AlbumId = 1, Rating = 4, CountOfListining = 85, Text = "I can't feel the way I did before..." },
+                new Track { Id = 3, Name = "Come Together", Duration = new TimeSpan(0, 4, 19), AlbumId = 2, Rating = 5, CountOfListining = 300, Text = "Here come old flat top, he come grooving up slowly..." }
             });
 
             modelBuilder.Entity<PlayList>().HasData(new PlayList[]

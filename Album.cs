@@ -6,7 +6,7 @@
         public string  Name { get; set; }
         public DateTime ReleaseDate { get; set; }
 
-
+        public int Rating { get; set; }
         //
         public Artist Artist { get; set; }
         public int ArtistId { get; set; }
